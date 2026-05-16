@@ -1,13 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Plus, TrendingUp, UserCheck, Users, UserX } from "lucide-react";
+import {
+  Calendar,
+  Plus,
+  Search,
+  TrendingUp,
+  UserCheck,
+  Users,
+  UserX,
+} from "lucide-react";
+import Link from "next/link";
 
 import { Client } from "./types";
 
 import { Button } from "@/components/ui/button";
 import { ClientTable } from "./components/client-table";
 import { ClientForm } from "./components/client-form";
+import { Input } from "@/components/ui/input";
 
 const STORAGE_KEY = "clients-data";
 
@@ -15,6 +25,7 @@ export default function ClientsPage() {
   const [clients, setClients] = useState<Client[]>([]);
   const [open, setOpen] = useState(false);
   const [selectedClient, setSelectedClient] = useState<Client | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
 
   // Load from localStorage
   useEffect(() => {
@@ -45,18 +56,49 @@ export default function ClientsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100 p-6">
-      <div className="mx-auto max-w-7xl space-y-6">
-        {/* Premium Header */}
-        <div className="rounded-3xl border border-slate-200 bg-white/80 p-8 shadow-xl backdrop-blur">
-          <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-            <div>
-              <h1 className="text-4xl font-bold tracking-tight text-slate-900">
-                Clients Management
-              </h1>
+    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950 text-white flex">
+      <aside className="w-72 bg-slate-900 border-r border-white/10 p-6 flex flex-col fixed h-full shadow-2xl">
+        <h1 className="text-3xl font-bold text-cyan-400 mb-10 tracking-tight">
+          NextSaaS
+        </h1>
 
-              <p className="mt-2 text-base text-slate-500">
-                Manage and organize your clients professionally
+        <nav className="space-y-3">
+          {[
+            { name: "Dashboard", href: "/dashboard" },
+            { name: "Tasks", href: "/tasks" },
+            { name: "Clients", href: "/clients" },
+            { name: "Projects", href: "/projects" },
+            { name: "Settings", href: "/settings" },
+          ].map((item) => (
+            <Link
+              key={item.name}
+              href={item.href}
+              className={`block w-full px-4 py-3 rounded-xl font-medium transition-all duration-200 ${
+                item.href === "/tasks"
+                  ? "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"
+                  : "text-gray-300 hover:bg-white/5 hover:text-white"
+              }`}
+            >
+              {item.name}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="mt-auto pt-6 border-t border-white/10">
+          <button className="w-full py-3 rounded-xl bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white transition-all duration-200 border border-red-500/20 font-medium">
+            Logout
+          </button>
+        </div>
+      </aside>
+      <main className="flex-1 ml-72 p-10">
+        <div className="max-w-7xl mx-auto space-y-8 animate-in fade-in duration-500">
+          <div className="flex justify-between items-end">
+            <div>
+              <h2 className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
+                Clients Management
+              </h2>
+              <p className="text-gray-400 mt-2">
+                Organize and track your client deliverables in one place.
               </p>
             </div>
 
@@ -72,120 +114,38 @@ export default function ClientsPage() {
               Add Client
             </Button>
           </div>
-        </div>
-
-        <div className="grid gap-6 md:grid-cols-3">
-          {/* Total Clients */}
-          <div className="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
-            {/* Background Glow */}
-            <div className="absolute right-0 top-0 h-32 w-32 rounded-full bg-slate-100 blur-3xl transition-all duration-500 group-hover:scale-125" />
-
-            <div className="relative z-10 flex items-start justify-between">
-              <div>
-                <p className="text-sm font-medium tracking-wide text-slate-500">
-                  Total Clients
-                </p>
-
-                <h2 className="mt-3 text-4xl font-bold tracking-tight text-slate-900">
-                  {clients.length}
-                </h2>
-
-                <div className="mt-4 inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
-                  <TrendingUp className="h-3.5 w-3.5" />
-                  All registered clients
-                </div>
-              </div>
-
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-900 shadow-lg">
-                <Users className="h-8 w-8 text-white" />
-              </div>
+          <div className="flex items-center gap-4 bg-white/5 border border-white/10 p-4 rounded-2xl backdrop-blur-xl">
+            <div className="relative flex-1">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+              <Input
+                placeholder="Search tasks or clients..."
+                className="pl-10 bg-transparent border-none text-white focus-visible:ring-0 placeholder:text-gray-500"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
             </div>
+            <div className="h-8 w-[1px] bg-white/10 mx-2" />
+            <Button
+              variant="ghost"
+              className="text-gray-400 hover:text-white hover:bg-white/5 rounded-xl"
+            >
+              <Calendar className="w-4 h-4 mr-2" />
+              Filter by Date
+            </Button>
           </div>
 
-          {/* Active Clients */}
-          <div className="group relative overflow-hidden rounded-3xl border border-emerald-100 bg-gradient-to-br from-white to-emerald-50 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
-            <div className="absolute right-0 top-0 h-32 w-32 rounded-full bg-emerald-200/40 blur-3xl transition-all duration-500 group-hover:scale-125" />
-
-            <div className="relative z-10 flex items-start justify-between">
-              <div>
-                <p className="text-sm font-medium tracking-wide text-emerald-700">
-                  Active Clients
-                </p>
-
-                <h2 className="mt-3 text-4xl font-bold tracking-tight text-emerald-700">
-                  {
-                    clients.filter((client) => client.status === "Active")
-                      .length
-                  }
-                </h2>
-
-                <div className="mt-4 inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-700">
-                  <TrendingUp className="h-3.5 w-3.5" />
-                  Currently active
-                </div>
-              </div>
-
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-600 shadow-lg">
-                <UserCheck className="h-8 w-8 text-white" />
-              </div>
-            </div>
-          </div>
-
-          {/* Inactive Clients */}
-          <div className="group relative overflow-hidden rounded-3xl border border-rose-100 bg-gradient-to-br from-white to-rose-50 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
-            <div className="absolute right-0 top-0 h-32 w-32 rounded-full bg-rose-200/40 blur-3xl transition-all duration-500 group-hover:scale-125" />
-
-            <div className="relative z-10 flex items-start justify-between">
-              <div>
-                <p className="text-sm font-medium tracking-wide text-rose-700">
-                  Inactive Clients
-                </p>
-
-                <h2 className="mt-3 text-4xl font-bold tracking-tight text-rose-700">
-                  {
-                    clients.filter((client) => client.status === "Inactive")
-                      .length
-                  }
-                </h2>
-
-                <div className="mt-4 inline-flex items-center gap-1 rounded-full bg-rose-100 px-3 py-1 text-xs font-medium text-rose-700">
-                  <TrendingUp className="h-3.5 w-3.5" />
-                  Need attention
-                </div>
-              </div>
-
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-rose-600 shadow-lg">
-                <UserX className="h-8 w-8 text-white" />
-              </div>
-            </div>
+          <div>
+            <ClientTable
+              clients={clients}
+              onDelete={handleDeleteClient}
+              onEdit={(client) => {
+                setSelectedClient(client);
+                setOpen(true);
+              }}
+            />
           </div>
         </div>
 
-        {/* Table Section */}
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl">
-          <div className="mb-6 flex items-center justify-between">
-            <div>
-              <h2 className="text-2xl font-semibold text-slate-900">
-                Client List
-              </h2>
-
-              <p className="mt-1 text-sm text-slate-500">
-                View, edit and manage all registered clients
-              </p>
-            </div>
-          </div>
-
-          <ClientTable
-            clients={clients}
-            onDelete={handleDeleteClient}
-            onEdit={(client) => {
-              setSelectedClient(client);
-              setOpen(true);
-            }}
-          />
-        </div>
-
-        {/* Form Dialog */}
         <ClientForm
           open={open}
           onOpenChange={setOpen}
@@ -198,7 +158,7 @@ export default function ClientsPage() {
             }
           }}
         />
-      </div>
+      </main>
     </div>
   );
 }

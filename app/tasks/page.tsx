@@ -125,7 +125,7 @@ export default function TasksPage() {
           {[
             { name: 'Dashboard', href: '/dashboard' },
             { name: 'Tasks', href: '/tasks' },
-            { name: 'Analytics', href: '/analytics' },
+            { name: 'clinets', href: '/clients' },
             { name: 'Projects', href: '/projects' },
             { name: 'Settings', href: '/settings' },
           ].map((item) => (

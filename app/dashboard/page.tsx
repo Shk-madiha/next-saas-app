@@ -37,7 +37,7 @@ export default function Dashboard() {
           {[
             { name: 'Dashboard', href: '/dashboard' },
             { name: 'Tasks', href: '/tasks' },
-            { name: 'Analytics', href: '/analytics' },
+            { name: 'Clients', href: '/clients' },
             { name: 'Projects', href: '/projects' },
             { name: 'Settings', href: '/settings' },
           ].map((item) => (
