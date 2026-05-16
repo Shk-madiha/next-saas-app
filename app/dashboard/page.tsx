@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '../context/AuthContext';
+import Link from 'next/link';
 
 export default function Dashboard() {
   const { user, logout } = useAuth();
@@ -33,13 +34,20 @@ export default function Dashboard() {
         </h1>
 
         <nav className="space-y-4">
-          {['Dashboard', 'Analytics', 'Projects', 'Settings'].map((item) => (
-            <button
-              key={item}
-              className="w-full text-left px-4 py-3 rounded-xl hover:bg-white/10 transition"
+          {[
+            { name: 'Dashboard', href: '/dashboard' },
+            { name: 'Tasks', href: '/tasks' },
+            { name: 'Analytics', href: '/analytics' },
+            { name: 'Projects', href: '/projects' },
+            { name: 'Settings', href: '/settings' },
+          ].map((item) => (
+            <Link
+              key={item.name}
+              href={item.href}
+              className="block w-full text-left px-4 py-3 rounded-xl hover:bg-white/10 transition"
             >
-              {item}
-            </button>
+              {item.name}
+            </Link>
           ))}
         </nav>
 
